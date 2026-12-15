@@ -104,6 +104,8 @@
     holder.setAttribute('data-word', word);
     sr.textContent = word;
     var old = $$('.season-word__char', box);
+    /* для импорта в Figma слово — обычный текст, без отдельных букв */
+    if (SB.capture) { box.textContent = word; return; }
     if (!animate || !old.length || SB.reducedMotion()) { box.innerHTML = charSpans(word, false); return; }
     old.forEach(function (c, i) { c.style.animationDelay = (i * 25) + 'ms'; c.classList.add('is-out'); });
     setTimeout(function () { box.innerHTML = charSpans(word, true); }, 360 + old.length * 25);
