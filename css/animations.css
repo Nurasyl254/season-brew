@@ -180,3 +180,6 @@ html.is-capture .cup.is-empty .cup__top { opacity: 1; }
 html.is-capture .loader, html.is-capture .barista, html.is-capture .toasts, html.is-capture .page-particles { display: none !important; }
 /* в Figma текст чуть шире, чем в браузере: логотип и заголовок не переносим */
 html.is-capture .logo, html.is-capture .hero__season, html.is-capture .hero__brew { white-space: nowrap; }
+html.is-capture .hero__title { justify-items: stretch; }
+/* скрытые для глаз элементы (ссылка «к содержимому», текст для экранных дикторов) в макет не попадают */
+html.is-capture .skip-link, html.is-capture .sr-only { display: none !important; }
