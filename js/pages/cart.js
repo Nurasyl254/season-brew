@@ -103,7 +103,10 @@
   }
 
   ['name', 'phone'].forEach(function (n) {
-    form.elements[n].addEventListener('blur', function () { if (form.elements[n].value) check(n, true); });
+    form.elements[n].addEventListener('blur', function (e) {
+      if (e.relatedTarget && e.relatedTarget.type === 'submit') return;
+      setTimeout(function () { var el = form.elements[n]; if (el && el.value) check(n, true); }, 150);
+    });
     form.elements[n].addEventListener('input', function () {
       var f = form.querySelector('[data-field="' + n + '"]');
       if (f.classList.contains('is-invalid')) check(n, true);

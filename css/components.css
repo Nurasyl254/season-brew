@@ -99,7 +99,7 @@ html[data-time="night"] .btn--chalk { --btn-bg: transparent; --btn-fg: var(--c-c
 .switch input:focus-visible + .switch__track { outline: 3px solid var(--season-ink); outline-offset: 2px; }
 
 /* ---------------- Поля форм ---------------- */
-.field { display: grid; gap: 6px; }
+.field { display: grid; gap: 6px; align-content: start; }
 .field__label { font-size: var(--fs-sm); font-weight: 620; }
 .field__label .muted { font-weight: 400; }
 .field__hint { font-size: var(--fs-xs); color: var(--text-soft); }

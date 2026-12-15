@@ -87,7 +87,11 @@
     SB.maskPhone(form.phone);
     Object.keys(CHECKS).forEach(function (n) {
       var el = form.elements[n];
-      el.addEventListener('blur', function () { if (el.value.trim() || n === 'topic') check(n, true); });
+      el.addEventListener('blur', function (e) {
+        /* если фокус ушёл на кнопку отправки, проверку сделает отправка — иначе кнопка сдвинется под курсором */
+        if (e.relatedTarget && e.relatedTarget.type === 'submit') return;
+        setTimeout(function () { if (el.isConnected && (el.value.trim() || n === 'topic')) check(n, true); }, 150);
+      });
       el.addEventListener('input', function () {
         if (form.querySelector('[data-field="' + n + '"]').classList.contains('is-invalid')) check(n, true);
         if (n === 'message') counter();
