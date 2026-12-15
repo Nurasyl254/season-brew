@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Season Brew — раскладка: шапка, навигация, подвал, секции
+   ========================================================================== */
+
+/* ---------------- Шапка ---------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__inner {
+  height: var(--header-h);
+  display: flex; align-items: center; gap: clamp(12px, 2vw, 32px);
+}
+
+/* Логотип в шапке */
+.logo {
+  display: inline-flex; align-items: baseline; gap: 0.28em;
+  font-size: 1.5rem; line-height: 1; text-decoration: none;
+  letter-spacing: -0.03em; white-space: nowrap;
+  -webkit-user-select: none; user-select: none;
+}
+.logo__season {
+  color: var(--season-ink);
+  font-variation-settings: "wght" var(--logo-wght), "CRSV" var(--logo-crsv), "slnt" var(--logo-slnt);
+  transition: --logo-wght var(--t-season) var(--ease), --logo-crsv var(--t-season) var(--ease),
+    --logo-slnt var(--t-season) var(--ease);
+}
+.logo__brew { position: relative; color: var(--c-espresso); font-weight: 800; }
+html[data-time="night"] .logo__brew { color: var(--c-brass-soft); }
+.logo__steam {
+  position: absolute; left: 50%; bottom: 82%; width: 1.1em; height: 0.8em;
+  transform: translateX(-50%); overflow: visible; pointer-events: none;
+  stroke: var(--text-soft); stroke-width: 2; fill: none; stroke-linecap: round; opacity: 0.75;
+}
+
+/* Буквы слова сезона (анимация смены — js/logo.js) */
+.season-word { display: inline-block; white-space: nowrap; }
+.season-word__char { display: inline-block; will-change: transform, opacity; }
+.season-word__char.is-out { animation: char-out 0.42s var(--ease) forwards; }
+.season-word__char.is-in { animation: char-in 0.6s var(--ease-bounce) both; }
+
+/* Навигация */
+.site-nav { margin-left: auto; }
+.site-nav__list { display: flex; gap: clamp(4px, 1vw, 12px); }
+.site-nav__link {
+  position: relative; display: block; padding: 8px 10px;
+  font-size: var(--fs-sm); font-weight: 520; text-decoration: none; color: var(--text);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.site-nav__link:hover { background: var(--surface-2); }
+.site-nav__link[aria-current="page"] { color: var(--season-ink); font-weight: 650; }
+.site-nav__link[aria-current="page"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 6px; height: 6px;
+  border-radius: 50%; background: currentColor; transform: translateX(-50%);
+}
+
+/* Инструменты справа: сезон, паспорт, корзина */
+.site-header__tools { display: flex; align-items: center; gap: 6px; }
+.tool-btn {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  height: 42px; min-width: 42px; padding: 0 12px; justify-content: center;
+  border-radius: var(--radius-pill); border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--text); text-decoration: none;
+  font-size: var(--fs-sm); font-weight: 560; line-height: 1;
+  transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+.tool-btn:hover { border-color: var(--text); }
+.tool-btn:active { transform: scale(0.96); }
+.tool-btn[aria-expanded="true"] { border-color: var(--season-ink); color: var(--season-ink); }
+.tool-btn .icon { width: 20px; height: 20px; }
+.tool-btn__count {
+  position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 10px;
+  background: var(--season-ink); color: #fff; font-size: 11px; font-weight: 700;
+  font-variant-numeric: tabular-nums; border: 2px solid var(--bg);
+}
+html[data-time="night"] .tool-btn__count { color: var(--c-ink); }
+.tool-btn__count:empty, .tool-btn__count[data-zero="true"] { display: none; }
+.tool-btn__count.is-bump { animation: bump 0.5s var(--ease-bounce); }
+
+.burger { display: none; }
+
+/* ---------------- Панель настроек (сезон, праздник, время суток) ---------------- */
+.settings {
+  position: absolute; top: calc(var(--header-h) - 6px); right: var(--pad);
+  width: min(400px, calc(100vw - 2 * var(--pad)));
+  max-height: calc(100vh - var(--header-h) - 16px); overflow: auto;
+  padding: 20px 20px 16px; z-index: 120;
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--text); border-radius: var(--radius-m);
+  box-shadow: var(--shadow-lift);
+  transform-origin: top right;
+  animation: pop-in 0.28s var(--ease-bounce);
+}
+.settings__title { font-size: var(--fs-md); margin-bottom: 4px; }
+.settings__hint { font-size: var(--fs-sm); color: var(--text-soft); margin-bottom: 14px; }
+.settings__group { border: 0; padding: 0; margin: 0 0 14px; }
+.settings__group legend { font-size: var(--fs-sm); font-weight: 650; margin-bottom: 8px; }
+.settings__row { display: flex; flex-wrap: wrap; gap: 6px; }
+.settings__toggles { display: grid; gap: 8px; margin-top: 4px; }
+.settings__footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; }
+
+/* ---------------- Основное содержимое ---------------- */
+main { position: relative; z-index: 1; display: block; }
+.section { padding-block: clamp(44px, 6vw, 84px); }
+.section--tight { padding-block: clamp(36px, 5vw, 64px); }
+.section__head { display: flex; align-items: end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
+.section__head .lead { margin-top: 10px; }
+.page-head { padding-block: clamp(40px, 6vw, 80px) clamp(24px, 3vw, 40px); }
+.page-head__title { font-size: var(--fs-2xl); }
+.page-head .lead { margin-top: 14px; }
+
+/* ---------------- Подвал ---------------- */
+.site-footer {
+  position: relative; z-index: 1;
+  background: var(--c-bistro); color: var(--c-chalk);
+  padding-block: clamp(48px, 6vw, 80px) 28px; margin-top: clamp(40px, 6vw, 80px);
+}
+html[data-time="night"] .site-footer { background: #0a1712; border-top: 1px solid var(--line); }
+.site-footer a { color: inherit; text-decoration-color: rgb(244 241 232 / 0.4); text-underline-offset: 3px; }
+.site-footer a:hover { text-decoration-color: currentColor; }
+.site-footer__grid {
+  display: grid; gap: 32px clamp(24px, 4vw, 56px);
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+}
+.site-footer .logo { font-size: 1.75rem; }
+.site-footer .logo__brew { color: var(--c-brass-soft); }
+.site-footer .logo__season { color: var(--season-bright); }
+.site-footer__slogan { margin-top: 12px; color: rgb(244 241 232 / 0.75); font-family: var(--font-hand); font-size: 1.6rem; line-height: 1.2; }
+.site-footer__title { font-size: var(--fs-sm); font-weight: 650; margin-bottom: 10px; color: rgb(244 241 232 / 0.7); letter-spacing: 0; }
+.site-footer__list { display: grid; gap: 6px; font-size: var(--fs-sm); }
+.site-footer__list .icon { display: inline-block; vertical-align: -3px; margin-right: 6px; opacity: 0.7; }
+.site-footer__bottom {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(244 241 232 / 0.16);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font-size: var(--fs-xs); color: rgb(244 241 232 / 0.6);
+}
+.site-footer .btn--chalk { margin-top: 4px; }
+
+/* Слой частиц на странице (снег, лепестки…) */
+.page-particles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ---------------- Адаптивность ---------------- */
+@media (max-width: 1080px) {
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .tool-btn__label { display: none; }
+}
+
+@media (max-width: 900px) {
+  :root { --header-h: 64px; }
+  .burger {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--line);
+    background: var(--surface);
+  }
+  .burger__lines { position: relative; width: 18px; height: 12px; }
+  .burger__lines span {
+    position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform var(--t-mid) var(--ease), opacity var(--t-fast), top var(--t-mid) var(--ease);
+  }
+  .burger__lines span:nth-child(1) { top: 0; }
+  .burger__lines span:nth-child(2) { top: 5px; }
+  .burger__lines span:nth-child(3) { top: 10px; }
+  .burger[aria-expanded="true"] .burger__lines span:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] .burger__lines span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] .burger__lines span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+  .site-header__tools { margin-left: auto; }
+  .site-nav {
+    position: absolute; left: 0; right: 0; top: var(--header-h);
+    background: var(--surface); border-bottom: 1.5px solid var(--text);
+    box-shadow: var(--shadow-lift);
+    clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path 0.38s var(--ease), visibility 0s linear 0.38s;
+  }
+  .site-nav.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 0.38s var(--ease); }
+  .site-nav__list { flex-direction: column; gap: 0; padding: 8px var(--pad) 16px; }
+  .site-nav__link { padding: 14px 4px; font-size: var(--fs-md); border-radius: 0; border-bottom: 1px solid var(--line); }
+  .site-nav__link:hover { background: none; }
+  .site-nav__link[aria-current="page"]::after { left: auto; right: 4px; top: 50%; bottom: auto; transform: translateY(-50%); width: 8px; height: 8px; }
+  .site-nav.is-open .site-nav__list li { animation: slide-down 0.4s var(--ease) both; }
+  .site-nav.is-open .site-nav__list li:nth-child(2) { animation-delay: 40ms; }
+  .site-nav.is-open .site-nav__list li:nth-child(3) { animation-delay: 80ms; }
+  .site-nav.is-open .site-nav__list li:nth-child(4) { animation-delay: 120ms; }
+  .site-nav.is-open .site-nav__list li:nth-child(5) { animation-delay: 160ms; }
+}
+
+@media (max-width: 560px) {
+  .site-header__inner { gap: 8px; }
+  .logo { font-size: 1.25rem; }
+  .tool-btn { height: 40px; min-width: 40px; padding: 0 10px; }
+  .site-footer__grid { grid-template-columns: 1fr; }
+  .settings { right: 8px; width: calc(100vw - 16px); }
+}
+
+@media (max-width: 400px) {
+  .logo { font-size: 1.08rem; }
+  .site-header__tools { gap: 4px; }
+  .tool-btn, .burger { height: 38px; min-width: 38px; width: auto; padding: 0 9px; }
+  .burger { width: 38px; padding: 0; }
+}

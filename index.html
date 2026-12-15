@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Season Brew — кофейня, которая меняется вместе с миром</title>
+  <meta name="description" content="Season Brew — авторская кофейня, где сезон, праздники и время суток меняют меню, оформление сайта и даже наряд бариста.">
+  <meta name="theme-color" content="#eef1ea">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/season.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- Экран загрузки: чашка наполняется, фразы меняются (js/loader.js) -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <svg class="loader__cup" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><clipPath id="loader-clip"><path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z"/></clipPath></defs>
+      <path d="M116 76 C146 74 146 118 112 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <g clip-path="url(#loader-clip)"><rect class="loader__liquid" x="20" y="60" width="120" height="90" fill="#4a2a1c"/></g>
+      <g class="loader__extra"></g>
+      <path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <g class="steam" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5">
+        <path d="M58 48 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M76 46 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M94 48 q-7 -9 0 -18 q7 -9 0 -18"/>
+      </g>
+    </svg>
+    <p class="loader__phrase"><span>Готовим зёрна…</span></p>
+    <p class="loader__skip">Нажмите любую клавишу, чтобы войти сразу</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Season Brew, на главную">
+        <span class="logo__season" data-season-word>Winter</span>
+        <span class="logo__brew">Brew<svg class="logo__steam" viewBox="0 0 30 20" aria-hidden="true"><path d="M8 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M15 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M22 18 q-4 -5 0 -9 q4 -4 0 -8"/></svg></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="site-nav__link" href="menu.html">Меню</a></li>
+          <li><a class="site-nav__link" href="constructor.html">Конструктор</a></li>
+          <li><a class="site-nav__link" href="about.html">О кофейне</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__tools">
+        <button type="button" class="tool-btn tool-btn--season" data-season-button aria-expanded="false" aria-controls="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-snowflake"></use></svg><span class="tool-btn__label">Зима</span>
+        </button>
+        <button type="button" class="tool-btn" data-passport-button aria-label="Кофейный паспорт">
+          <svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg><span class="tool-btn__count" data-passport-count data-zero="true"></span>
+        </button>
+        <a class="tool-btn" href="cart.html" data-cart-link aria-label="Заказ">
+          <svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg><span class="tool-btn__count" data-cart-count data-zero="true"></span>
+        </a>
+        <button type="button" class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Первый экран: логотип-заголовок и живое окно -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__season" data-season-word>Winter</span>
+            <span class="hero__brew">Brew</span>
+          </h1>
+          <p class="hero__slogan">У каждого времени года свой вкус</p>
+          <p class="hero__lead">Кофейня, которая меняется вместе с миром за окном. Сезон, праздники и даже время суток решают, что сегодня в меню, как выглядит сайт и во что одет бариста.</p>
+          <div class="hero__actions">
+            <a class="btn" href="menu.html">Открыть меню</a>
+            <a class="btn btn--ghost" href="constructor.html">Собрать свой кофе</a>
+          </div>
+          <p class="hero__now" data-now></p>
+        </div>
+        <div class="hero__window">
+          <div class="scene" data-scene role="group" aria-label="Окно кофейни"></div>
+          <div class="hero__hint">
+            <button type="button" data-open-settings>
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+              Окно живёт по вашему календарю и часам. Сменить погоду
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кофе дня: один напиток на сутки для всех посетителей -->
+    <section class="section section--tight daily" aria-labelledby="daily-title">
+      <div class="container">
+        <div class="board daily__board reveal">
+          <div class="daily__text">
+            <h2 class="daily__title" id="daily-title">Кофе дня</h2>
+            <p class="board__chalk daily__name"><span data-daily-name>…</span> со скидкой 15%</p>
+            <p class="daily__desc" data-daily-desc></p>
+            <p class="daily__price"><span class="price__old" data-daily-old></span><span class="price" data-daily-price></span></p>
+            <p class="daily__timer">Новый кофе дня через <span class="nums" data-daily-countdown>--:--:--</span></p>
+            <div class="daily__actions">
+              <button type="button" class="btn btn--season" data-daily-add>Добавить в заказ</button>
+            </div>
+          </div>
+          <div class="daily__cup" data-daily-cup></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сезонная коллекция: кружки наполняются при прокрутке -->
+    <section class="section collection" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="h2" id="collection-title" data-collection-title>Зимняя коллекция</h2>
+            <p class="lead" data-collection-lead>Четыре напитка, которые варим только в этот сезон.</p>
+          </div>
+          <a class="link-btn" href="menu.html">Всё меню</a>
+        </div>
+        <div class="drink-grid" data-collection></div>
+      </div>
+    </section>
+
+    <!-- Конструктор -->
+    <section class="section craft" aria-labelledby="craft-title">
+      <div class="container craft__grid">
+        <div class="craft__cup reveal" data-craft-cup>
+          <p class="craft__note" data-craft-note aria-live="off">Латте с карамелью</p>
+        </div>
+        <div class="craft__text reveal">
+          <h2 class="h2" id="craft-title">Соберите свой кофе</h2>
+          <p class="lead">Основа, крепость, молоко, сироп и добавки: чашка меняется у вас на глазах, а цена считается сама.</p>
+          <ul class="craft__facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Четыре основы и четыре вида молока</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Сладость от 0 до 100% и любая крепость</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Рецепт можно сохранить и отправить другу</li>
+          </ul>
+          <a class="btn" href="constructor.html">Открыть конструктор</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Паспорт и уютный режим -->
+    <section class="section extras" aria-label="Паспорт и уютный режим">
+      <div class="container extras__grid">
+        <article class="extra extra--passport reveal">
+          <div class="extra__stamps" data-mini-stamps aria-hidden="true"></div>
+          <h2 class="h3">Кофейный паспорт</h2>
+          <p>Штампы за маленькие открытия: ночной визит, свой рецепт, найденный кот. Некоторые штампы спрятаны.</p>
+          <button type="button" class="btn btn--ghost" data-passport-open>Открыть паспорт</button>
+        </article>
+        <article class="extra extra--cozy reveal">
+          <span class="extra__moon" aria-hidden="true"></span>
+          <h2 class="h3">Уютный режим</h2>
+          <p>Окно с сезонным пейзажем, часы, таймер концентрации и шум дождя. Меню и корзина спрячутся, покупать ничего не нужно.</p>
+          <button type="button" class="btn btn--chalk" data-cozy-open>Включить уютный режим</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Season Brew, на главную"><span class="logo__season" data-season-word>Winter</span> <span class="logo__brew">Brew</span></a>
+          <p class="site-footer__slogan">У каждого времени года свой вкус</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Адрес и часы</h2>
+          <ul class="site-footer__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Павлодар, ул. Сезонная, 12</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Каждый день с 8:00 до 23:00</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:+77000000000">+7 700 000-00-00</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="menu.html">Меню</a></li>
+            <li><a href="constructor.html">Конструктор кофе</a></li>
+            <li><a href="cart.html">Заказ</a></li>
+            <li><a href="about.html">О кофейне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Отдохнуть от суеты</h2>
+          <p class="small">Окно, часы и таймер для учёбы. Без меню и корзины.</p>
+          <button type="button" class="btn btn--chalk btn--small" data-cozy-open>Уютный режим</button>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>Учебный проект по дисциплине «Дизайн и анимация сайтов», <span data-year>2026</span>. Автор: Мустафин Нурасыл, группа CS-402.</p>
+        <p>Кофейня, напитки, адрес и цены вымышлены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/cup.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/achievements.js" defer></script>
+  <script src="js/barista.js" defer></script>
+  <script src="js/secret.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/cozy.js" defer></script>
+  <script src="js/cards.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/pages/home.js" defer></script>
+</body>
+</html>

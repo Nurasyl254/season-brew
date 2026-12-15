@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заказ — Season Brew</title>
+  <meta name="description" content="Ваш заказ в Season Brew: корзина, кофе дня со скидкой, демонстрационное оформление и кофейное предсказание.">
+  <meta name="theme-color" content="#eef1ea">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/season.js"></script>
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- Экран загрузки: чашка наполняется, фразы меняются (js/loader.js) -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <svg class="loader__cup" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><clipPath id="loader-clip"><path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z"/></clipPath></defs>
+      <path d="M116 76 C146 74 146 118 112 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <g clip-path="url(#loader-clip)"><rect class="loader__liquid" x="20" y="60" width="120" height="90" fill="#4a2a1c"/></g>
+      <g class="loader__extra"></g>
+      <path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <g class="steam" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5">
+        <path d="M58 48 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M76 46 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M94 48 q-7 -9 0 -18 q7 -9 0 -18"/>
+      </g>
+    </svg>
+    <p class="loader__phrase"><span>Готовим зёрна…</span></p>
+    <p class="loader__skip">Нажмите любую клавишу, чтобы войти сразу</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Season Brew, на главную">
+        <span class="logo__season" data-season-word>Winter</span>
+        <span class="logo__brew">Brew<svg class="logo__steam" viewBox="0 0 30 20" aria-hidden="true"><path d="M8 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M15 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M22 18 q-4 -5 0 -9 q4 -4 0 -8"/></svg></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="menu.html">Меню</a></li>
+          <li><a class="site-nav__link" href="constructor.html">Конструктор</a></li>
+          <li><a class="site-nav__link" href="about.html">О кофейне</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__tools">
+        <button type="button" class="tool-btn tool-btn--season" data-season-button aria-expanded="false" aria-controls="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-snowflake"></use></svg><span class="tool-btn__label">Зима</span>
+        </button>
+        <button type="button" class="tool-btn" data-passport-button aria-label="Кофейный паспорт">
+          <svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg><span class="tool-btn__count" data-passport-count data-zero="true"></span>
+        </button>
+        <a class="tool-btn" href="cart.html" data-cart-link aria-label="Заказ">
+          <svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg><span class="tool-btn__count" data-cart-count data-zero="true"></span>
+        </a>
+        <button type="button" class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="cart-title">
+      <div class="container">
+        <h1 class="page-head__title" id="cart-title">Ваш заказ</h1>
+        <p class="lead">Сайт учебный, поэтому заказ демонстрационный: оплата и отправка не происходят, а вот бариста и предсказание — настоящие.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Корзина и оформление">
+      <div class="container">
+        <div class="cart" data-cart>
+          <div>
+            <h2 class="sr-only">Напитки в заказе</h2>
+            <ul class="cart-list" data-cart-list></ul>
+            <div class="empty" data-cart-empty hidden>
+              <svg class="empty__art" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M22 44 h64 v28 a26 26 0 0 1 -26 26 h-12 a26 26 0 0 1 -26 -26 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M86 52 h6 a10 10 0 0 1 0 20 h-6" fill="none" stroke="currentColor" stroke-width="4"/>
+                <path d="M14 104 h84" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <path d="M46 26 q-6 -7 0 -14 M62 26 q-6 -7 0 -14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+              </svg>
+              <h2 class="empty__title">Здесь могла быть ваша чашечка кофе</h2>
+              <p class="empty__text">Выберите напиток в меню или соберите свой: он появится здесь.</p>
+              <div class="empty__actions">
+                <a class="btn" href="menu.html">Открыть меню</a>
+                <a class="btn btn--ghost" href="constructor.html">Собрать свой кофе</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary" data-summary aria-labelledby="summary-title">
+            <h2 class="checkout__title" id="summary-title">Итого</h2>
+            <div class="summary__lines" data-summary-lines></div>
+            <p class="summary__total"><span>К оплате</span><span data-total>0 ₸</span></p>
+            <p class="summary__beans"><svg class="icon" aria-hidden="true"><use href="#i-bean"></use></svg><span data-beans></span></p>
+
+            <!-- Оформление: проверка полей в js/pages/cart.js -->
+            <form class="checkout" data-checkout novalidate>
+              <h3 class="checkout__title">Оформление</h3>
+              <div class="field" data-field="name">
+                <label class="field__label" for="c-name">Имя</label>
+                <input class="input" id="c-name" name="name" type="text" autocomplete="given-name" maxlength="40" aria-describedby="c-name-error">
+                <p class="field__error" id="c-name-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+              <div class="field" data-field="phone">
+                <label class="field__label" for="c-phone">Телефон</label>
+                <input class="input" id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (700) 000-00-00" aria-describedby="c-phone-error">
+                <p class="field__error" id="c-phone-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="c-time">Когда заберёте</label>
+                <select class="input" id="c-time" name="time">
+                  <option value="Как можно скорее">Как можно скорее</option>
+                  <option value="Через 15 минут">Через 15 минут</option>
+                  <option value="Через 30 минут">Через 30 минут</option>
+                  <option value="Через час">Через час</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="c-comment">Пожелания бариста <span class="muted">необязательно</span></label>
+                <textarea class="input" id="c-comment" name="comment" rows="3" maxlength="200" placeholder="Например, поменьше пены"></textarea>
+              </div>
+              <div class="field" data-field="agree">
+                <label class="check"><input type="checkbox" name="agree" aria-describedby="c-agree-error"> Понимаю, что сайт учебный и заказ никуда не отправится</label>
+                <p class="field__error" id="c-agree-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+              <button type="submit" class="btn btn--season btn--wide">Оформить заказ</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Season Brew, на главную"><span class="logo__season" data-season-word>Winter</span> <span class="logo__brew">Brew</span></a>
+          <p class="site-footer__slogan">У каждого времени года свой вкус</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Адрес и часы</h2>
+          <ul class="site-footer__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Павлодар, ул. Сезонная, 12</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Каждый день с 8:00 до 23:00</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:+77000000000">+7 700 000-00-00</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="menu.html">Меню</a></li>
+            <li><a href="constructor.html">Конструктор кофе</a></li>
+            <li><a href="cart.html">Заказ</a></li>
+            <li><a href="about.html">О кофейне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Отдохнуть от суеты</h2>
+          <p class="small">Окно, часы и таймер для учёбы. Без меню и корзины.</p>
+          <button type="button" class="btn btn--chalk btn--small" data-cozy-open>Уютный режим</button>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>Учебный проект по дисциплине «Дизайн и анимация сайтов», <span data-year>2026</span>. Автор: Мустафин Нурасыл, группа CS-402.</p>
+        <p>Кофейня, напитки, адрес и цены вымышлены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/cup.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/achievements.js" defer></script>
+  <script src="js/barista.js" defer></script>
+  <script src="js/secret.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/cozy.js" defer></script>
+  <script src="js/cards.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/pages/cart.js" defer></script>
+</body>
+</html>

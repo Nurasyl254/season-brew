@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Season Brew — темы
+   Сезон и праздник меняют акцентные цвета и характер логотипа,
+   время суток меняет освещение интерфейса (ночью — тёмная тема).
+   Атрибуты выставляет js/season.js на элементе <html>.
+   ========================================================================== */
+
+/* Оси вариативного шрифта для слова сезона в логотипе — тоже плавно анимируются */
+@property --logo-wght { syntax: "<number>"; inherits: true; initial-value: 760; }
+@property --logo-crsv { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --logo-slnt { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+html {
+  --season-bright: #8db8ef;
+  --logo-wght: 760; --logo-crsv: 0; --logo-slnt: 0;
+}
+
+/* ---------------- Сезоны ---------------- */
+html[data-season="winter"] {
+  --season: #4f86cf; --season-2: #cfe3f7; --season-ink: #2c5c9e; --season-soft: #e3eef9;
+  --season-bright: #8db8ef;
+  --logo-wght: 760; --logo-crsv: 0; --logo-slnt: 0;       /* строгий, «морозный» */
+}
+html[data-season="spring"] {
+  --season: #9a7ad6; --season-2: #f5c9d8; --season-ink: #6a4bb0; --season-soft: #efe8f9;
+  --season-bright: #c3adf0;
+  --logo-wght: 460; --logo-crsv: 1; --logo-slnt: -10;     /* лёгкий, рукописный */
+}
+html[data-season="summer"] {
+  --season: #e89c0c; --season-2: #9fe0da; --season-ink: #8f5800; --season-soft: #fcefcc;
+  --season-bright: #f7c55a;
+  --logo-wght: 900; --logo-crsv: 0; --logo-slnt: 0;       /* жирный, солнечный */
+}
+html[data-season="autumn"] {
+  --season: #db6a24; --season-2: #f3c9a5; --season-ink: #a54914; --season-soft: #f9e4d4;
+  --season-bright: #f09a5c;
+  --logo-wght: 640; --logo-crsv: 0.5; --logo-slnt: -12;   /* клонится, как на ветру */
+}
+
+/* ---------------- Праздники (перекрывают сезон) ---------------- */
+html[data-holiday="newyear"] {
+  --season: #c8323b; --season-2: #f3d0cf; --season-ink: #a3242c; --season-soft: #f8e3e1;
+  --season-bright: #f0737a;
+  --logo-wght: 820; --logo-crsv: 1; --logo-slnt: -4;
+}
+html[data-holiday="valentine"] {
+  --season: #db4b77; --season-2: #f8c8d6; --season-ink: #b02f5a; --season-soft: #fbe7ee;
+  --season-bright: #f58fb0;
+  --logo-wght: 520; --logo-crsv: 1; --logo-slnt: -12;
+}
+html[data-holiday="nauryz"] {
+  --season: #1f9a9a; --season-2: #f0d27a; --season-ink: #11706f; --season-soft: #dff2f1;
+  --season-bright: #5fd0cf;
+  --logo-wght: 700; --logo-crsv: 0.5; --logo-slnt: -6;
+}
+html[data-holiday="birthday"] {
+  --season: #7a5ae0; --season-2: #ffd25e; --season-ink: #5536b8; --season-soft: #ece6fb;
+  --season-bright: #b29cf5;
+  --logo-wght: 860; --logo-crsv: 1; --logo-slnt: -8;
+}
+html[data-holiday="halloween"] {
+  --season: #ef7d1a; --season-2: #d9c4ee; --season-ink: #6b3fa0; --season-soft: #f3ebfa;
+  --season-bright: #c9a2f0;
+  --logo-wght: 900; --logo-crsv: 0; --logo-slnt: -12;
+}
+
+/* ---------------- Время суток ---------------- */
+html[data-time="morning"] { --dawn: 1; }
+html[data-time="evening"] { --lamps: 1; }
+
+/* Ночь — тёмная тема: в кофейне приглушают свет и включают лампы */
+html[data-time="night"] {
+  --bg: #0f2019;
+  --surface: #172e26;
+  --surface-2: #1f3b31;
+  --text: #e6ede7;
+  --text-soft: #a6b9af;
+  --line: #2f4c41;
+  --header-bg: rgb(15 32 25 / 0.88);
+  --board: #0a1712;
+  --shadow-lift: 0 18px 40px -20px rgb(0 0 0 / 0.7);
+  --season-ink: var(--season-bright);
+  --lamps: 1;
+  color-scheme: dark;
+}

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Season Brew — ключевые кадры анимаций
+   Список анимаций сайта и где они используются — в отчёте и в README.
+   ========================================================================== */
+
+/* Смена слова сезона в логотипе: старые буквы улетают, новые «прорастают» */
+@keyframes char-out {
+  to { opacity: 0; transform: translateY(-0.45em) rotate(-10deg) scale(0.9); filter: blur(4px); }
+}
+@keyframes char-in {
+  from { opacity: 0; transform: translateY(0.55em) rotate(8deg) scale(0.6); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* Пар над горячими напитками и над словом Brew */
+@keyframes steam {
+  0%   { opacity: 0; transform: translateY(6px) scaleX(0.9); }
+  25%  { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-14px) scaleX(1.15); }
+}
+.steam path, .logo__steam path { animation: steam 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.steam path:nth-child(2), .logo__steam path:nth-child(2) { animation-delay: -1.1s; }
+.steam path:nth-child(3), .logo__steam path:nth-child(3) { animation-delay: -2.2s; }
+
+/* Счётчик в шапке подпрыгивает при добавлении */
+@keyframes bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+/* Появление всплывающих панелей */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Бариста: дыхание, моргание, речь */
+@keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes talk { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1.2); } }
+@keyframes bubble-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.6) rotate(-4deg); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Окно: звёзды, облака, гирлянда, капли, редкие события */
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+@keyframes bulb {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  50% { opacity: 0.35; filter: none; }
+}
+@keyframes drip {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(150px); opacity: 0; }
+}
+@keyframes glow-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.85; } }
+@keyframes cat-walk {
+  from { transform: translateX(-120px); }
+  to   { transform: translateX(940px); }
+}
+@keyframes cat-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes shooting-star {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(-320px, 160px); opacity: 0; }
+}
+@keyframes bird-fly {
+  from { transform: translate(-60px, 0); }
+  to   { transform: translate(900px, -60px); }
+}
+@keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.6); } }
+@keyframes sleigh {
+  from { transform: translate(-200px, 40px); }
+  to   { transform: translate(1000px, -80px); }
+}
+@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Экран загрузки */
+@keyframes loader-fill { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes loader-out {
+  to { opacity: 0; visibility: hidden; transform: scale(1.04); }
+}
+@keyframes phrase-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Штамп в паспорте: «удар» печати */
+@keyframes stamp-hit {
+  0%   { opacity: 0; transform: scale(2.4) rotate(var(--rot, -8deg)); filter: blur(2px); }
+  55%  { opacity: 1; transform: scale(0.92) rotate(var(--rot, -8deg)); filter: none; }
+  75%  { transform: scale(1.04) rotate(var(--rot, -8deg)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--rot, -8deg)); }
+}
+
+/* Всплывающие уведомления */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toast-out { to { opacity: 0; transform: translateY(12px) scale(0.96); } }
+
+/* Ошибка в форме: поле «вздрагивает» */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+/* Предсказание: записка поднимается из чашки и разворачивается */
+@keyframes slip-rise {
+  0% { transform: translateY(70px) scaleY(0.2); opacity: 0; }
+  60% { transform: translateY(-8px) scaleY(1.02); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Шаги приготовления заказа */
+@keyframes check-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Перелистывание сезонной коллекции */
+@keyframes page-turn {
+  0% { opacity: 0; transform: perspective(900px) rotateY(-24deg) translateX(-12px); transform-origin: left center; }
+  100% { opacity: 1; transform: none; transform-origin: left center; }
+}
+
+/* Полёт чашки в корзину */
+@keyframes fly-cup {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--fly-x), var(--fly-y)) scale(0.3); opacity: 0.4; }
+}
+
+/* ---------- Уважение к настройке «меньше движения» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* ---------- Режим для импорта в Figma (?figma): всё сразу на месте, без движения ---------- */
+html.is-capture *, html.is-capture *::before, html.is-capture *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+html.is-capture .reveal { opacity: 1; transform: none; }
+html.is-capture .cup.is-empty .cup__liquid { transform: none; }
+html.is-capture .cup.is-empty .cup__top { opacity: 1; }
+html.is-capture .loader, html.is-capture .barista, html.is-capture .toasts, html.is-capture .page-particles { display: none !important; }

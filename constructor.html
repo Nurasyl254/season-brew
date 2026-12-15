@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор кофе — Season Brew</title>
+  <meta name="description" content="Соберите свой кофе: основа, крепость, молоко, сироп и добавки. Чашка меняется на глазах, цена считается автоматически.">
+  <meta name="theme-color" content="#eef1ea">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/season.js"></script>
+</head>
+<body data-page="constructor">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- Экран загрузки: чашка наполняется, фразы меняются (js/loader.js) -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <svg class="loader__cup" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><clipPath id="loader-clip"><path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z"/></clipPath></defs>
+      <path d="M116 76 C146 74 146 118 112 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <g clip-path="url(#loader-clip)"><rect class="loader__liquid" x="20" y="60" width="120" height="90" fill="#4a2a1c"/></g>
+      <g class="loader__extra"></g>
+      <path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <g class="steam" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5">
+        <path d="M58 48 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M76 46 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M94 48 q-7 -9 0 -18 q7 -9 0 -18"/>
+      </g>
+    </svg>
+    <p class="loader__phrase"><span>Готовим зёрна…</span></p>
+    <p class="loader__skip">Нажмите любую клавишу, чтобы войти сразу</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Season Brew, на главную">
+        <span class="logo__season" data-season-word>Winter</span>
+        <span class="logo__brew">Brew<svg class="logo__steam" viewBox="0 0 30 20" aria-hidden="true"><path d="M8 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M15 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M22 18 q-4 -5 0 -9 q4 -4 0 -8"/></svg></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="menu.html">Меню</a></li>
+          <li><a class="site-nav__link" href="constructor.html" aria-current="page">Конструктор</a></li>
+          <li><a class="site-nav__link" href="about.html">О кофейне</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__tools">
+        <button type="button" class="tool-btn tool-btn--season" data-season-button aria-expanded="false" aria-controls="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-snowflake"></use></svg><span class="tool-btn__label">Зима</span>
+        </button>
+        <button type="button" class="tool-btn" data-passport-button aria-label="Кофейный паспорт">
+          <svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg><span class="tool-btn__count" data-passport-count data-zero="true"></span>
+        </button>
+        <a class="tool-btn" href="cart.html" data-cart-link aria-label="Заказ">
+          <svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg><span class="tool-btn__count" data-cart-count data-zero="true"></span>
+        </a>
+        <button type="button" class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="builder-title">
+      <div class="container">
+        <h1 class="page-head__title" id="builder-title">Конструктор кофе</h1>
+        <p class="lead">Соберите напиток под себя. Чашка меняется на глазах, цена и характеристики считаются сами. Рецепт можно сохранить или отправить другу ссылкой.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Конструктор">
+      <div class="container">
+        <div class="builder">
+          <!-- Живая чашка и итог -->
+          <div class="builder__stage">
+            <div class="builder__visual">
+              <div data-builder-cup style="display:contents"></div>
+              <button type="button" class="btn btn--small btn--ghost builder__toggle" data-builder-clear aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>Показать состав
+              </button>
+            </div>
+            <p class="builder__name" data-out="name" aria-live="polite">Мой латте</p>
+            <dl class="builder__summary">
+              <div><dt>Крепость</dt><dd class="meter"><span class="meter__bar"><span data-meter="strength"></span></span></dd></div>
+              <div><dt>Сладость</dt><dd class="meter"><span class="meter__bar"><span data-meter="sweet"></span></span></dd></div>
+              <div><dt>Горечь</dt><dd class="meter"><span class="meter__bar"><span data-meter="bitter"></span></span></dd></div>
+              <div><dt>Насыщенность</dt><dd class="meter"><span class="meter__bar"><span data-meter="rich"></span></span></dd></div>
+              <div><dt>Температура</dt><dd data-out="deg">65 °C</dd></div>
+              <div><dt>Объём</dt><dd data-out="ml">350 мл</dd></div>
+              <div class="builder__price"><dt>Цена</dt><dd class="price" data-out="price" aria-live="polite">1 390 ₸</dd></div>
+            </dl>
+          </div>
+
+          <!-- Настройки напитка -->
+          <form class="builder__form" data-builder-form novalidate>
+            <fieldset class="builder__group">
+              <legend>Основа</legend>
+              <div class="settings__row">
+                <label class="chip"><input type="radio" name="base" value="espresso"><span>Эспрессо</span></label>
+                <label class="chip"><input type="radio" name="base" value="americano"><span>Американо</span></label>
+                <label class="chip"><input type="radio" name="base" value="cappuccino"><span>Капучино</span></label>
+                <label class="chip"><input type="radio" name="base" value="latte" checked><span>Латте</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Крепость</legend>
+              <input class="range" type="range" name="shots" min="1" max="4" step="1" value="2" aria-describedby="shots-hint">
+              <p class="builder__hint" id="shots-hint">Порций эспрессо: <span class="builder__rangeval" data-out="shots">2, средний</span></p>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Молоко</legend>
+              <div class="settings__row">
+                <label class="chip"><input type="radio" name="milk" value="none"><span>Без молока</span></label>
+                <label class="chip"><input type="radio" name="milk" value="milk" checked><span>Обычное</span></label>
+                <label class="chip"><input type="radio" name="milk" value="milk-coconut"><span>Кокосовое</span></label>
+                <label class="chip"><input type="radio" name="milk" value="milk-soy"><span>Соевое</span></label>
+                <label class="chip"><input type="radio" name="milk" value="milk-oat"><span>Овсяное</span></label>
+              </div>
+              <p class="builder__hint">Растительное молоко +150 ₸</p>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Температура</legend>
+              <div class="settings__row">
+                <label class="chip"><input type="radio" name="temp" value="hot" checked><span>Горячий</span></label>
+                <label class="chip"><input type="radio" name="temp" value="warm"><span>Тёплый</span></label>
+                <label class="chip"><input type="radio" name="temp" value="cold"><span>Холодный со льдом</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Сироп</legend>
+              <div class="settings__row">
+                <label class="chip"><input type="radio" name="syrup" value="none" checked><span>Без сиропа</span></label>
+                <label class="chip"><input type="radio" name="syrup" value="vanilla"><span>Ванильный</span></label>
+                <label class="chip"><input type="radio" name="syrup" value="caramel"><span>Карамельный</span></label>
+                <label class="chip"><input type="radio" name="syrup" value="nut"><span>Ореховый</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Добавки</legend>
+              <div class="settings__row">
+                <label class="chip"><input type="checkbox" name="extra" value="marshmallow"><span>Маршмеллоу</span></label>
+                <label class="chip"><input type="checkbox" name="extra" value="chocolate"><span>Шоколад</span></label>
+                <label class="chip"><input type="checkbox" name="extra" value="cinnamon"><span>Корица</span></label>
+                <label class="chip"><input type="checkbox" name="extra" value="cream"><span>Сливки</span></label>
+              </div>
+              <p class="builder__hint">Каждая добавка +100 ₸</p>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Объём</legend>
+              <div class="settings__row">
+                <label class="chip"><input type="radio" name="size" value="S"><span>Маленький, 250 мл</span></label>
+                <label class="chip"><input type="radio" name="size" value="M" checked><span>Средний, 350 мл</span></label>
+                <label class="chip"><input type="radio" name="size" value="L"><span>Большой, 450 мл</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Сладость</legend>
+              <input class="range" type="range" name="sweet" min="0" max="100" step="10" value="30" aria-describedby="sweet-hint">
+              <p class="builder__hint" id="sweet-hint">Сахара: <span class="builder__rangeval" data-out="sweet">30%</span></p>
+            </fieldset>
+
+            <fieldset class="builder__group">
+              <legend>Название</legend>
+              <div class="builder__namefield">
+                <label class="sr-only" for="drink-name">Название напитка</label>
+                <input class="input" id="drink-name" name="name" type="text" maxlength="28" placeholder="Например, Сонный понедельник" autocomplete="off">
+                <button type="button" class="btn btn--ghost btn--small" data-builder-idea>
+                  <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>Придумать
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="builder__actions">
+              <button type="button" class="btn" data-builder-add>
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>В заказ
+              </button>
+              <button type="button" class="btn btn--ghost" data-builder-save>
+                <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>Сохранить рецепт
+              </button>
+              <button type="button" class="btn btn--ghost" data-builder-copy>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Скопировать для друга
+              </button>
+              <button type="button" class="link-btn" data-builder-random>
+                <svg class="icon" aria-hidden="true"><use href="#i-shuffle"></use></svg>Случайный рецепт
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <section class="recipes" aria-labelledby="recipes-title">
+          <div class="section__head">
+            <div>
+              <h2 class="h2" id="recipes-title">Мои рецепты</h2>
+              <p class="lead">Хранятся в этом браузере. Из любого можно сразу сделать заказ.</p>
+            </div>
+          </div>
+          <ul class="recipe-list" data-recipes></ul>
+          <div class="empty" data-recipes-empty>
+            <svg class="empty__art" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M30 24 h60 v80 l-30 -18 -30 18 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M48 52 h24 M60 40 v24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h3 class="empty__title">Здесь появятся ваши рецепты</h3>
+            <p class="empty__text">Соберите напиток и нажмите «Сохранить рецепт». Его можно будет заказать в один клик.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Season Brew, на главную"><span class="logo__season" data-season-word>Winter</span> <span class="logo__brew">Brew</span></a>
+          <p class="site-footer__slogan">У каждого времени года свой вкус</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Адрес и часы</h2>
+          <ul class="site-footer__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Павлодар, ул. Сезонная, 12</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Каждый день с 8:00 до 23:00</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:+77000000000">+7 700 000-00-00</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="menu.html">Меню</a></li>
+            <li><a href="constructor.html">Конструктор кофе</a></li>
+            <li><a href="cart.html">Заказ</a></li>
+            <li><a href="about.html">О кофейне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Отдохнуть от суеты</h2>
+          <p class="small">Окно, часы и таймер для учёбы. Без меню и корзины.</p>
+          <button type="button" class="btn btn--chalk btn--small" data-cozy-open>Уютный режим</button>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>Учебный проект по дисциплине «Дизайн и анимация сайтов», <span data-year>2026</span>. Автор: Мустафин Нурасыл, группа CS-402.</p>
+        <p>Кофейня, напитки, адрес и цены вымышлены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/cup.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/achievements.js" defer></script>
+  <script src="js/barista.js" defer></script>
+  <script src="js/secret.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/cozy.js" defer></script>
+  <script src="js/cards.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/pages/constructor.js" defer></script>
+</body>
+</html>

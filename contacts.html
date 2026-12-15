@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Season Brew</title>
+  <meta name="description" content="Адрес, часы работы и форма обратной связи кофейни Season Brew.">
+  <meta name="theme-color" content="#eef1ea">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/season.js"></script>
+</head>
+<body data-page="contacts">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- Экран загрузки: чашка наполняется, фразы меняются (js/loader.js) -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <svg class="loader__cup" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><clipPath id="loader-clip"><path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z"/></clipPath></defs>
+      <path d="M116 76 C146 74 146 118 112 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <g clip-path="url(#loader-clip)"><rect class="loader__liquid" x="20" y="60" width="120" height="90" fill="#4a2a1c"/></g>
+      <g class="loader__extra"></g>
+      <path d="M30 60 H118 L112 128 Q110 142 96 142 H52 Q38 142 36 128 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <g class="steam" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5">
+        <path d="M58 48 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M76 46 q-7 -9 0 -18 q7 -9 0 -18"/><path d="M94 48 q-7 -9 0 -18 q7 -9 0 -18"/>
+      </g>
+    </svg>
+    <p class="loader__phrase"><span>Готовим зёрна…</span></p>
+    <p class="loader__skip">Нажмите любую клавишу, чтобы войти сразу</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Season Brew, на главную">
+        <span class="logo__season" data-season-word>Winter</span>
+        <span class="logo__brew">Brew<svg class="logo__steam" viewBox="0 0 30 20" aria-hidden="true"><path d="M8 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M15 18 q-4 -5 0 -9 q4 -4 0 -8"/><path d="M22 18 q-4 -5 0 -9 q4 -4 0 -8"/></svg></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="menu.html">Меню</a></li>
+          <li><a class="site-nav__link" href="constructor.html">Конструктор</a></li>
+          <li><a class="site-nav__link" href="about.html">О кофейне</a></li>
+          <li><a class="site-nav__link" href="contacts.html" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__tools">
+        <button type="button" class="tool-btn tool-btn--season" data-season-button aria-expanded="false" aria-controls="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-snowflake"></use></svg><span class="tool-btn__label">Зима</span>
+        </button>
+        <button type="button" class="tool-btn" data-passport-button aria-label="Кофейный паспорт">
+          <svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg><span class="tool-btn__count" data-passport-count data-zero="true"></span>
+        </button>
+        <a class="tool-btn" href="cart.html" data-cart-link aria-label="Заказ">
+          <svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg><span class="tool-btn__count" data-cart-count data-zero="true"></span>
+        </a>
+        <button type="button" class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="contacts-title">
+      <div class="container">
+        <h1 class="page-head__title" id="contacts-title">Контакты</h1>
+        <p class="lead">Заходите в гости, звоните или напишите нам: отзыв о напитке, идея для сезонного меню, предложение о сотрудничестве.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Как нас найти и форма обратной связи">
+      <div class="container contacts">
+        <div class="contact-card">
+          <ul class="contact-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><div><strong>Павлодар, ул. Сезонная, 12</strong><span class="muted small">Вход со двора, ищите зелёную дверь и окно с котом</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><div><strong><a href="tel:+77000000000">+7 700 000-00-00</a></strong><span class="muted small">Звонки с 8:00 до 23:00</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><div><strong><a href="mailto:hello@seasonbrew.example">hello@seasonbrew.example</a></strong><span class="muted small">Отвечаем в течение дня</span></div></li>
+          </ul>
+          <table class="hours" aria-label="Часы работы">
+            <tbody data-hours>
+              <tr data-day="1"><th scope="row">Понедельник</th><td>8:00–23:00</td></tr>
+              <tr data-day="2"><th scope="row">Вторник</th><td>8:00–23:00</td></tr>
+              <tr data-day="3"><th scope="row">Среда</th><td>8:00–23:00</td></tr>
+              <tr data-day="4"><th scope="row">Четверг</th><td>8:00–23:00</td></tr>
+              <tr data-day="5"><th scope="row">Пятница</th><td>8:00–00:00</td></tr>
+              <tr data-day="6"><th scope="row">Суббота</th><td>9:00–00:00</td></tr>
+              <tr data-day="0"><th scope="row">Воскресенье</th><td>9:00–23:00</td></tr>
+            </tbody>
+          </table>
+          <p class="small" data-open-status></p>
+          <figure class="map">
+            <img src="img/map.svg" width="800" height="520" alt="Схема: кофейня на улице Сезонной, между набережной Иртыша и сквером" loading="lazy">
+          </figure>
+        </div>
+
+        <div>
+          <!-- Форма обратной связи с проверкой полей (js/pages/contacts.js) -->
+          <form class="feedback" data-feedback novalidate aria-labelledby="feedback-title">
+            <h2 class="h3" id="feedback-title">Написать в кофейню</h2>
+            <div class="feedback__row">
+              <div class="field" data-field="name">
+                <label class="field__label" for="f-name">Имя</label>
+                <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="40" aria-describedby="f-name-error">
+                <p class="field__error" id="f-name-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+              <div class="field" data-field="email">
+                <label class="field__label" for="f-email">Электронная почта</label>
+                <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="f-email-error">
+                <p class="field__error" id="f-email-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+            </div>
+            <div class="feedback__row">
+              <div class="field" data-field="phone">
+                <label class="field__label" for="f-phone">Телефон <span class="muted">необязательно</span></label>
+                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (700) 000-00-00" aria-describedby="f-phone-error">
+                <p class="field__error" id="f-phone-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+              <div class="field" data-field="topic">
+                <label class="field__label" for="f-topic">Тема</label>
+                <select class="input" id="f-topic" name="topic" aria-describedby="f-topic-error">
+                  <option value="">Выберите тему</option>
+                  <option>Отзыв о напитке</option>
+                  <option>Идея для сезонного меню</option>
+                  <option>Сотрудничество</option>
+                  <option>Другое</option>
+                </select>
+                <p class="field__error" id="f-topic-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+              </div>
+            </div>
+            <div class="field" data-field="message">
+              <label class="field__label" for="f-message">Сообщение</label>
+              <textarea class="input" id="f-message" name="message" rows="5" maxlength="600" aria-describedby="f-message-error f-message-count"></textarea>
+              <div class="field__foot">
+                <p class="field__error" id="f-message-error"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
+                <p class="counter" id="f-message-count" data-counter>0 из 500</p>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--season">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>Отправить сообщение
+            </button>
+            <p class="small muted">Сайт учебный: форма проверяет данные, но сообщение никуда не отправляется.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="h2" id="faq-title" style="margin-bottom:20px">Частые вопросы</h2>
+        <div class="faq">
+          <details>
+            <summary>Почему сайт выглядит иначе, чем вчера?<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>Он меняется вместе с сезоном, праздниками и временем суток вашего устройства: цвета, слово на вывеске, мир за окном и меню. Погоду можно переключить вручную кнопкой в шапке.</p>
+          </details>
+          <details>
+            <summary>Как получить штамп в кофейный паспорт?<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>Штампы выдаются за маленькие открытия: ночной визит, свой рецепт, первый заказ. Часть условий спрятана, их видно только после получения штампа.</p>
+          </details>
+          <details>
+            <summary>Где хранятся мои заказы и рецепты?<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>Только в вашем браузере, в localStorage. Сайт ничего не отправляет на сервер, поэтому в другом браузере паспорт и рецепты будут пустыми.</p>
+          </details>
+          <details>
+            <summary>Можно прийти с собакой?<svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>Да, у входа всегда стоит миска с водой. Кот Пирожок не возражает, но держится на расстоянии.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Season Brew, на главную"><span class="logo__season" data-season-word>Winter</span> <span class="logo__brew">Brew</span></a>
+          <p class="site-footer__slogan">У каждого времени года свой вкус</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Адрес и часы</h2>
+          <ul class="site-footer__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Павлодар, ул. Сезонная, 12</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Каждый день с 8:00 до 23:00</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:+77000000000">+7 700 000-00-00</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Разделы</h2>
+          <ul class="site-footer__list">
+            <li><a href="menu.html">Меню</a></li>
+            <li><a href="constructor.html">Конструктор кофе</a></li>
+            <li><a href="cart.html">Заказ</a></li>
+            <li><a href="about.html">О кофейне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Отдохнуть от суеты</h2>
+          <p class="small">Окно, часы и таймер для учёбы. Без меню и корзины.</p>
+          <button type="button" class="btn btn--chalk btn--small" data-cozy-open>Уютный режим</button>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>Учебный проект по дисциплине «Дизайн и анимация сайтов», <span data-year>2026</span>. Автор: Мустафин Нурасыл, группа CS-402.</p>
+        <p>Кофейня, напитки, адрес и цены вымышлены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/cup.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/achievements.js" defer></script>
+  <script src="js/barista.js" defer></script>
+  <script src="js/secret.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/cozy.js" defer></script>
+  <script src="js/cards.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/pages/contacts.js" defer></script>
+</body>
+</html>
