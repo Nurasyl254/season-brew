@@ -141,9 +141,19 @@
 
   /* ---------------- Настройки посетителя ---------------- */
   function readSettings() {
-    var saved = SB.store.get('settings', {});
+    /* в режиме ?figma вид не зависит от сохранённых настроек и часов устройства:
+       по умолчанию вечер, а сезон, праздник и время можно задать в адресе,
+       например ?figma&season=summer&time=day */
+    var saved = capture ? {} : SB.store.get('settings', {});
     var s = {};
     for (var k in DEFAULTS) s[k] = saved && k in saved ? saved[k] : DEFAULTS[k];
+    if (capture) {
+      s.time = 'evening';
+      ['season', 'holiday', 'time'].forEach(function (key) {
+        var m = new RegExp('[?&]' + key + '=([a-z]+)').exec(window.location.search);
+        if (m) s[key] = m[1];
+      });
+    }
     return s;
   }
 
@@ -217,13 +227,13 @@
     settings: function () { var c = {}; for (var k in settings) c[k] = settings[k]; return c; },
     set: function (patch) {
       for (var k in patch) if (k in DEFAULTS) settings[k] = patch[k];
-      SB.store.set('settings', settings);
+      if (!capture) SB.store.set('settings', settings);
       update('user');
     },
     reset: function () {
       settings = readSettings();
       for (var k in DEFAULTS) settings[k] = DEFAULTS[k];
-      SB.store.set('settings', settings);
+      if (!capture) SB.store.set('settings', settings);
       update('user');
     },
     seasonByDate: seasonByDate,

@@ -88,6 +88,8 @@ season-brew/
 
 Если добавить к адресу страницы `?figma` (например, `index.html?figma`), сайт открывается сразу в готовом виде: без экрана загрузки, анимаций, частиц и бариста, все блоки видны. Так страницы удобно импортировать в Figma плагином html.to.design и снимать скриншоты для отчёта.
 
+В этом режиме вид не зависит от часов и сохранённых настроек: по умолчанию «вечер» и сезон по дате. Сезон, праздник и время суток можно задать в адресе: `?figma&season=summer&time=day` (season: winter, spring, summer, autumn; holiday: newyear, valentine, nauryz, birthday, halloween, none; time: morning, day, evening, night).
+
 ## Публикация на GitHub Pages
 
 1. Создать на GitHub публичный репозиторий, например `season-brew`.
