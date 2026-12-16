@@ -6,6 +6,12 @@
   <title>Страница не найдена — Season Brew</title>
   <meta name="description" content="Такой страницы нет. Кажется, бариста её потерял.">
   <meta name="theme-color" content="#eef1ea">
+  <script>
+    (function () {
+      var m = location.pathname.match(/^(\/[^\/]+\/)(.*\/)/);
+      if (location.hostname.slice(-10) === '.github.io' && m) location.replace(m[1] + '404.html');
+    })();
+  </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/themes.css">
